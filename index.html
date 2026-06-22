@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Developer Birthday Surprise 🎂</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            background-color: #fcaec3;
+            background-image: radial-gradient(#ffffff 15%, transparent 16%), radial-gradient(#ffffff 15%, transparent 16%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden;
+        }
+        .screen { display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100vh; position: absolute; padding: 15px; opacity: 0; }
+        .screen.active { display: flex; opacity: 1; z-index: 10; }
+        button { padding: 14px 32px; background: #252526; color: #4fc1ff; border: 2px solid #4fc1ff; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 25px; }
+
+        /* --- STAGE 1 & 2 & 3 STYLES (Kept Original) --- */
+        .input-card { background: #1e1e1e; padding: 30px 20px; border-radius: 12px; text-align: center; max-width: 340px; width: 100%; border-top: 30px solid #2d2d2d; }
+        input { width: 100%; padding: 12px; background: #252526; border: 1px solid #3c3c3c; border-radius: 6px; color: #9cdcfe; text-align: center; outline: none; }
+        .cake-container { position: relative; width: 180px; height: 150px; margin-bottom: 20px; }
+        .cake-tier { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 6px; opacity: 0; }
+        .screen.active .cake-tier { animation: tierDropIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards; }
+        .tier-bottom { width: 130px; height: 35px; background: #e67e22; bottom: 10px; border-top: 8px solid #f1c40f; animation-delay: 0.1s; }
+        .tier-middle { width: 95px; height: 32px; background: #e74c3c; bottom: 45px; border-top: 6px solid #ffffff; animation-delay: 0.3s; }
+        .tier-top { width: 65px; height: 28px; background: #9b59b6; bottom: 77px; border-top: 5px solid #f1c40f; animation-delay: 0.5s; }
+        
+        /* --- INTEGRATED UPDATED TREE STYLES --- */
+        .tree-container { position:relative; width:100%; height:220px; display:flex; justify-content:center; align-items:flex-end; }
+        .tree-trunk {
+            width:18px; height:0; background:linear-gradient(to right,#3e2723,#6d4c41,#4e342e);
+            border-radius:10px; position:relative; box-shadow:inset 2px 0 3px rgba(255,255,255,.15);
+        }
+        .screen.active .tree-trunk { animation:growTrunk 1s ease forwards; }
+        @keyframes growTrunk { to { height:105px; } }
+        .branch { position:absolute; background:#5d4037; border-radius:8px; transform-origin:bottom center; width:7px; height:0; }
+        .b-left { bottom:45px; left:-2px; transform:rotate(-42deg); }
+        .b-right { bottom:55px; right:-2px; transform:rotate(42deg); }
+        .screen.active .b-left { animation:growBranchLeft .7s .6s forwards; }
+        .screen.active .b-right { animation:growBranchRight .7s .7s forwards; }
+        @keyframes growBranchLeft { to { height:60px; } }
+        @keyframes growBranchRight { to { height:55px; } }
+        .blossom-canopy { position:absolute; bottom:75px; width:190px; height:130px; }
+        .canopy-cluster {
+            position:absolute; border-radius:50%; opacity:0; transform:scale(.2);
+            background: radial-gradient(circle at 35% 35%, #ffeaf1, #ffc4d3 60%, #f8a0b7);
+            box-shadow: 0 0 12px rgba(255,183,197,.6), 0 0 24px rgba(255,183,197,.3);
+        }
+        .screen.active .canopy-cluster { animation:bloomCanopy .8s .9s forwards; }
+        .cc-main { width:95px; height:85px; top:5px; left:48px; }
+        .cc-left { width:80px; height:75px; top:35px; left:8px; }
+        .cc-right { width:80px; height:75px; top:30px; right:8px; }
+        @keyframes bloomCanopy { to { opacity:1; transform:scale(1); } }
+        
+        .wishes-card { background: #1e1e1e; padding: 20px; border-radius: 12px; color: #d4d4d4; border-left: 5px solid #4fc1ff; width: 100%; max-width: 350px; }
+    </style>
+</head>
+<body>
+    <div id="stage1" class="screen active">
+        <div class="input-card">
+            <h2>Who is celebrating today?</h2>
+            <input type="text" id="userName" placeholder="Enter name...">
+            <button onclick="startCelebration()">Next ➔</button>
+        </div>
+    </div>
+    <div id="stage2" class="screen">
+        <div class="cake-container">
+            <div class="cake-tier tier-bottom"></div>
+            <div class="cake-tier tier-middle"></div>
+            <div class="cake-tier tier-top"></div>
+        </div>
+        <button onclick="changeStage('stage2', 'stage3')">Next Step ➔</button>
+    </div>
+    <div id="stage3" class="screen">
+        <button onclick="changeStage('stage3', 'stage4')">Reveal Wish ➔</button>
+    </div>
+    <div id="stage4" class="screen">
+        <div class="tree-container">
+            <div class="tree-trunk"><div class="branch b-left"></div><div class="branch b-right"></div></div>
+            <div class="blossom-canopy">
+                <div class="canopy-cluster cc-main"></div>
+                <div class="canopy-cluster cc-left"></div>
+                <div class="canopy-cluster cc-right"></div>
+            </div>
+        </div>
+        <div class="wishes-card"><h3 id="wishesHeader">Happy Birthday!</h3></div>
+    </div>
+    <script>
+        function changeStage(curr, next) {
+            document.getElementById(curr).classList.remove('active');
+            document.getElementById(next).style.display = 'flex';
+            setTimeout(() => document.getElementById(next).classList.add('active'), 50);
+        }
+        function startCelebration() { changeStage('stage1', 'stage2'); }
+    </script>
+</body>
+</html>
+
